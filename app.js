@@ -3,10 +3,12 @@ const dotenv = require('dotenv');
 dotenv.config();
 const connectDB = require('./database/connectDB').connectDB;
 const userRouter = require('./routes/userRoutes');
+const taskRouter = require('./routes/taskRoutes');
 
 const app = express();
 app.use(express.json());
 app.use(userRouter);
+app.use(taskRouter);
 
 connectDB();
 
