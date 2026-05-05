@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
-
+const Task = require('./Task');
 
 const { Schema } = mongoose;
 
@@ -56,6 +56,12 @@ userSchema.methods.generateAuthToken = function () {
     });
     return token;
 };
+
+userSchema.pre('deleteOne', { document: true, query: false }, async function (next) {
+    const user = this;
+    await Task.deleteMany({ owner: user._id });
+    next();
+});
 
 const User = mongoose.model('User', userSchema);
 
