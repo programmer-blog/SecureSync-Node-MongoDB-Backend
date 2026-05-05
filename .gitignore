@@ -1,0 +1,100 @@
+# ═══════════════════════════════════════════════════════════
+# 🔐 ENV & SECRETS (NEVER COMMIT THESE)
+# ═══════════════════════════════════════════════════════════
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+*.pem
+*.key
+*.cert
+config/secrets.json
+
+# ═══════════════════════════════════════════════════════════
+# 📦 NODE & NPM
+# ═══════════════════════════════════════════════════════════
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json       # Optional: commit if you want lockfile
+yarn.lock              # Optional: commit if using Yarn
+.pnpm-store/
+coverage/
+.nyc_output/
+
+# ═══════════════════════════════════════════════════════════
+# 🗄️ MONGODB & DATABASE
+# ═══════════════════════════════════════════════════════════
+# Local MongoDB data (if running locally with mongod)
+data/db/
+data/configdb/
+mongodb-*.log
+*.mongod.lock
+*.wt
+journal/
+diagnostic.data/
+
+# Mongoose/MongoDB dump files
+*.bson
+*.json               # ⚠️ Be careful: only ignore if you don't commit seed data
+dump/
+backup/
+
+# MongoDB Compass config
+.mongodb/
+
+# ═══════════════════════════════════════════════════════════
+# 🛠️ BUILD & TYPESCRIPT
+# ═══════════════════════════════════════════════════════════
+dist/
+build/
+out/
+*.tsbuildinfo
+tsconfig.tsbuildinfo
+
+# ═══════════════════════════════════════════════════════════
+# 💻 IDE & EDITOR
+# ═══════════════════════════════════════════════════════════
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.settings/
+*.sublime-project
+*.sublime-workspace
+
+# ═══════════════════════════════════════════════════════════
+# 🖥️ OS & SYSTEM FILES
+# ═══════════════════════════════════════════════════════════
+.DS_Store
+Thumbs.db
+ehthumbs.db
+desktop.ini
+*.log
+*.tmp
+*.temp
+
+# ═══════════════════════════════════════════════════════════
+# 🧪 TESTING & DEBUGGING
+# ═══════════════════════════════════════════════════════════
+test-results/
+reports/
+*.coverage
+.nyc_output/
+jest.config.js.bak
+
+# ═══════════════════════════════════════════════════════════
+# 🌐 DEPLOYMENT & CLOUD (Optional - adjust for your needs)
+# ═══════════════════════════════════════════════════════════
+# AWS
+.aws/
+*.credentials
+
+# Docker (if not committed)
+docker-compose.override.yml
+!.dockerignore
+
