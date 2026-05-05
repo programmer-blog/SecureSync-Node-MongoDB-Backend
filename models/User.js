@@ -2,6 +2,7 @@ const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 
+
 const { Schema } = mongoose;
 
 const userSchema = new Schema({
@@ -15,7 +16,13 @@ const userSchema = new Schema({
         type: String,
         required: true,
         trim: true,
-    }
+    },
+    tokens: [{
+        token: {
+            type: String,
+            required: true
+        }
+    }]
 });
 
 userSchema.pre('save', async function (next) {
@@ -23,8 +30,19 @@ userSchema.pre('save', async function (next) {
     if (user.isModified('password')) {
         user.password = await bcrypt.hash(user.password, 8);
     }
-    // next();
 });
+
+//Remove a token (for logout)
+userSchema.methods.removeToken = function (token) {
+    this.tokens = this.tokens.filter((t) => t.token !== token);
+    return this.save();
+};
+
+//Remove ALL tokens (logout from all devices)
+userSchema.methods.removeAllTokens = function () {
+    this.tokens = [];
+    return this.save();
+};
 
 userSchema.methods.comparePassword = async function (candidatePassword) {
     return bcrypt.compare(candidatePassword, this.password);

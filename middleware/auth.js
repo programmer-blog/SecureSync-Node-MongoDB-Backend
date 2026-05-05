@@ -10,13 +10,14 @@ const auth = async (req, res, next) => {
         const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
         // 3. Find the user with this ID
-        const user = await User.findOne({ _id: decoded._id });
+        const user = await User.findOne({ _id: decoded._id, 'tokens.token': token });
 
         if (!user) {
             throw new Error();
         }
 
-        // 4. Attach user to the request so routes can access 'req.user'
+        // 4. Attach user to the request so routes can access 'req.user and token to 'req.token'
+        req.token = token;
         req.user = user;
         next();
     } catch (e) {

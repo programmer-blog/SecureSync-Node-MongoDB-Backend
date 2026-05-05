@@ -1,5 +1,5 @@
 const express = require('express');
-const Task = require('../models/Task'); // ✅ Use singular, match model export
+const Task = require('../models/Task'); //
 const auth = require('../middleware/auth');
 const router = new express.Router();
 
