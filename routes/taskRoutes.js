@@ -23,17 +23,42 @@ router.post('/tasks', auth, async (req, res) => {
 // GET all tasks for authenticated user
 // ─────────────────────────────────────────────────────────
 router.get('/tasks', auth, async (req, res) => {
+    const match = {};
+    const sort = {};
+
+    // 1. FILTERING: /tasks?completed=true
+    if (req.query.completed) {
+        match.completed = req.query.completed === 'true';
+    }
+
+    // 2. SORTING: /tasks?sortBy=createdAt:desc
+    if (req.query.sortBy) {
+        const parts = req.query.sortBy.split(':');
+        // Set the sort property (e.g., createdAt) to -1 for desc or 1 for asc
+        sort[parts[0]] = parts[1] === 'desc' ? -1 : 1;
+    }
+
     try {
-        const match = { owner: req.user._id };
+        // 3. PAGINATION: Using limit and skip
+        const tasks = await Task.find({
+            owner: req.user._id,
+            ...match
+        })
+            .setOptions({
+                limit: parseInt(req.query.limit),
+                skip: parseInt(req.query.skip),
+                sort
+            });
 
-        if (req.query.completed) {
-            match.completed = req.query.completed === 'true';
-        }
-
-        const tasks = await Task.find(match);
-        res.send(tasks);
-    } catch (error) {
-        res.status(500).send({ error: error.message });
+        res.send({
+            tasks: tasks.map(task => {
+                const obj = task.toObject();
+                delete obj.__v;
+                return obj;
+            })
+        });
+    } catch (e) {
+        res.status(500).send();
     }
 });
 

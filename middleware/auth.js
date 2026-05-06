@@ -5,7 +5,6 @@ const auth = async (req, res, next) => {
     try {
         // 1. Get token from header: req.header('Authorization').replace('Bearer ', '')
         const token = req.header('Authorization').replace('Bearer ', '');
-
         // 2. Decode the token using jwt.verify
         const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
@@ -21,7 +20,7 @@ const auth = async (req, res, next) => {
         req.user = user;
         next();
     } catch (e) {
-        res.status(401).send({ error: 'Please authenticate.' });
+        res.status(401).send({ error: 'Please authenticate.' + JSON.stringify(e) });
     }
 };
 

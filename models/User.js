@@ -48,12 +48,20 @@ userSchema.methods.comparePassword = async function (candidatePassword) {
     return bcrypt.compare(candidatePassword, this.password);
 };
 
-userSchema.methods.generateAuthToken = function () {
+userSchema.methods.generateAuthToken = async function () {
     const user = this;
     // Sign the token with the user ID and our secret from .env
     const token = jwt.sign({ _id: user._id.toString() }, process.env.JWT_SECRET, {
         expiresIn: '7 days'
     });
+
+    if (!user.tokens) {
+        user.tokens = [];
+    }
+
+    user.tokens.push({ token });
+    await user.save();
+
     return token;
 };
 

@@ -49,7 +49,7 @@ router.post('/users/login', async (req, res) => {
 
         // Send response (exclude password)
         res.send({
-            user: user.toObject({ transform: (doc, ret) => { delete ret.password; return ret; } }),
+            user: user.toObject({ transform: (doc, ret) => { delete ret.password; delete ret.__v; return ret; } }),
             token
         });
     } catch (error) {
