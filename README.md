@@ -4,13 +4,25 @@
 
 A production-ready RESTful API built with **Node.js**, **Express**, and **MongoDB**. This project serves as a comprehensive demonstration of secure backend architecture, implementing multi-user support with private data silos and session management.
 
+## 📌 Features
+
+* 🔐 Secure authentication with JWT
+* 🔑 Password hashing using bcrypt
+* 📱 Multi-device session management
+* 🧹 Cascade deletion of user-related data
+* 🧱 Private data access (user-specific resources)
+* ⚡ Advanced querying (filtering, pagination, sorting)
+
+---
+
 ## 🛠️ Tech Stack
 *   **Runtime:** Node.js
 *   **Framework:** Express.js
 *   **Database:** MongoDB via Mongoose ODM
 *   **Security:** JSON Web Tokens (JWT), bcryptjs
+*   **Authentication:** JSON Web Tokens (JWT)
 *   **Environment:** Docker (MongoDB containerization)
-
+  
 ## 🏗️ Core Architecture & Implementation
 
 ### 1. Security & Authentication
@@ -59,32 +71,6 @@ Every task in the database is strictly associated with an `owner` (User ID). All
 4.  **Launch:** `npm start` or `npm run dev`.
 
 ---
-# 🚀 Task Manager API
-
-A production-ready RESTful API built with **Node.js**, **Express**, and **MongoDB**.
-This project demonstrates secure backend architecture, user-based data isolation, and efficient querying for scalable applications.
-
----
-
-## 📌 Features
-
-* 🔐 Secure authentication with JWT
-* 🔑 Password hashing using bcrypt
-* 📱 Multi-device session management
-* 🧹 Cascade deletion of user-related data
-* 🧱 Private data access (user-specific resources)
-* ⚡ Advanced querying (filtering, pagination, sorting)
-
----
-
-## 🛠️ Tech Stack
-
-* **Backend:** Node.js, Express
-* **Database:** MongoDB, Mongoose
-* **Authentication:** JSON Web Tokens (JWT)
-* **Security:** bcrypt
-
----
 
 ## 📂 Project Structure
 
@@ -107,7 +93,6 @@ project-root/
 │── package.json
 │── .gitignore
 ```
-
 ---
 
 ## ⚙️ Installation
@@ -238,6 +223,22 @@ Image Optimization: Used the sharp library to process raw buffers. This ensures 
 Buffer Storage: Stored optimized image data directly in MongoDB as a Buffer type.
 
 Response Headers: Utilized res.set('Content-Type', 'image/png') to serve binary data back to the client as a viewable image.
+
+---
+
+### Automated Testing Suite
+
+Frameworks: Utilized Jest for assertions and test execution, and Supertest for high-level HTTP integration testing.
+
+Database Isolation: Implemented a beforeEach cleanup strategy to ensure each test runs in a "clean room" environment, preventing data leakage between test cases.
+
+Coverage: Tests verify critical paths including:
+
+Successful user registration.
+
+Security checks (ensuring passwords are encrypted in the DB).
+
+Authentication flow (JWT generation).
 
 ---
 
