@@ -229,6 +229,18 @@ Content-Type: application/json
 
 ---
 
+### Image Processing & Binary Data
+
+Multer Integration: Handled file uploads using multipart/form-data.
+
+Image Optimization: Used the sharp library to process raw buffers. This ensures all profile pictures are unified in size (250x250) and format (PNG), regardless of what the user uploaded.
+
+Buffer Storage: Stored optimized image data directly in MongoDB as a Buffer type.
+
+Response Headers: Utilized res.set('Content-Type', 'image/png') to serve binary data back to the client as a viewable image.
+
+---
+
 ## 📌 Best Practices Used
 
 * MVC-like folder structure

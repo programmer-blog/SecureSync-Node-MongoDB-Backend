@@ -22,7 +22,10 @@ const userSchema = new Schema({
             type: String,
             required: true
         }
-    }]
+    }],
+    avatar: {
+        type: Buffer // This stores the raw binary data of the image
+    }
 });
 
 userSchema.pre('save', async function (next) {

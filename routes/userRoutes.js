@@ -1,6 +1,8 @@
 const express = require('express');
 const User = require('../models/User');
 const auth = require('../middleware/auth');
+const multer = require('multer');
+const sharp = require('sharp');
 
 const router = new express.Router();
 
@@ -98,6 +100,52 @@ router.delete('/users/me', auth, async (req, res) => {
         res.send(req.user);
     } catch (e) {
         res.status(500).send();
+    }
+});
+
+const upload = multer({
+    limits: {
+        fileSize: 1000000 // 1MB limit
+    },
+    fileFilter(req, file, cb) {
+        if (!file.originalname.match(/\.(jpg|jpeg|png)$/)) {
+            return cb(new Error('Please upload an image'));
+        }
+        cb(undefined, true);
+    }
+});
+
+// The Route
+router.post('/users/me/avatar', auth, upload.single('avatar'), async (req, res) => {
+    // 1. Process the image buffer with Sharp
+    const buffer = await sharp(req.file.buffer)
+        .resize({ width: 250, height: 250 })
+        .png()
+        .toBuffer();
+
+    // 2. Save the buffer to the user document
+    req.user.avatar = buffer;
+    await req.user.save();
+
+    res.send();
+}, (error, req, res, next) => {
+    // This special signature catches Express errors (like "file too large")
+    res.status(400).send({ error: error.message });
+});
+
+router.get('/users/:id/avatar', async (req, res) => {
+    try {
+        const user = await User.findById(req.params.id);
+
+        if (!user || !user.avatar) {
+            throw new Error();
+        }
+
+        // The "Magic" line: tell the browser it's a PNG image
+        res.set('Content-Type', 'image/png');
+        res.send(user.avatar);
+    } catch (e) {
+        res.status(404).send();
     }
 });
 
